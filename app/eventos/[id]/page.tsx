@@ -7,6 +7,7 @@ import EventoPersonal from '@/components/EventoPersonal'
 import ResumenEvento from '@/components/ResumenEvento'
 import EventoBebidas from '@/components/EventoBebidas'
 import ExportarPDF from '@/components/ExportarPDF'
+import Link from 'next/link'
 
 type Evento = {
   id: string
@@ -15,6 +16,7 @@ type Evento = {
   contacto: string
   telefono: string
   direccion: string
+  estado?: string
 }
 
 export default function EventoDetalle({
@@ -58,6 +60,7 @@ export default function EventoDetalle({
       contacto: evento?.contacto,
       telefono: evento?.telefono,
       direccion: evento?.direccion,
+      estado: evento?.estado,
     })
     .eq('id', id)
 
@@ -97,6 +100,23 @@ async function eliminarEvento() {
 >
 
       <div className="max-w-6xl mx-auto">
+      <div className="flex gap-4 mb-6">
+
+      <Link
+        href="/"
+        className="bg-gray-700 text-white px-5 py-3 rounded-xl"
+      >
+        ← Volver
+      </Link>
+
+      <Link
+        href="/"
+        className="bg-blue-600 text-white px-5 py-3 rounded-xl"
+      >
+        + Nuevo Evento
+      </Link>
+
+    </div>
 
         <div className="bg-white rounded-2xl shadow p-8">
 
@@ -181,8 +201,37 @@ async function eliminarEvento() {
       })
     }
   />
+  <select
+  className="border p-3 rounded-xl"
+  value={evento.estado || 'Pendiente'}
+  onChange={(e) =>
+    setEvento({
+      ...evento,
+      estado: e.target.value,
+    })
+  }
+>
+
+  <option value="Pendiente">
+    🟡 Pendiente
+  </option>
+
+  <option value="Confirmado">
+    🟢 Confirmado
+  </option>
+
+  <option value="Realizado">
+    🔵 Realizado
+  </option>
+
+  <option value="Cancelado">
+    🔴 Cancelado
+  </option>
+
+</select>
 
 </div>
+
 
             </div>
 

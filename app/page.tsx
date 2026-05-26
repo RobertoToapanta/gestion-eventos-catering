@@ -12,6 +12,15 @@ import { supabase } from '@/lib/supabase'
 export default function Home() {
 
   const [eventos, setEventos] = useState<any[]>([])
+  const [busqueda, setBusqueda] = useState('') 
+  const eventosFiltrados = eventos.filter((evento) => {
+
+    return evento.nombre
+      .toLowerCase()
+      .includes(
+        busqueda.toLowerCase()
+      )
+  })
 
   useEffect(() => {
     cargarEventos()
@@ -38,6 +47,18 @@ export default function Home() {
         </h1>
 
         <EventForm />
+        <div className="my-8">
+
+  <input
+    className="w-full border p-4 rounded-2xl"
+    placeholder="Buscar evento..."
+    value={busqueda}
+    onChange={(e) =>
+      setBusqueda(e.target.value)
+    }
+  />
+
+</div>
         <PlatosTable />
         <PersonalTable />
         <BebidasTable />
@@ -51,7 +72,7 @@ export default function Home() {
 
           <div className="grid gap-4">
 
-            {eventos.map((evento) => {
+            {eventosFiltrados.map((evento) => {
 
   return (
 

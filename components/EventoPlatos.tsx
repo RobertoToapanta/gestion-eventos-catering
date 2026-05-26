@@ -95,14 +95,16 @@ export default function EventoPlatos({
     if (plato.id) {
 
       await supabase
-        .from('platos')
-        .update({
-          nombre: plato.nombre,
-          cantidad: plato.cantidad,
-          precio: plato.precio,
-          total:
-            plato.cantidad * plato.precio,
-        })
+  .from('platos')
+  .insert({
+    evento_id: eventoId,
+    nombre: plato.nombre,
+    cantidad: Number(plato.cantidad),
+    precio: Number(plato.precio),
+    total:
+      Number(plato.cantidad) *
+      Number(plato.precio),
+  })
         .eq('id', plato.id)
 
     } else {
@@ -209,9 +211,9 @@ export default function EventoPlatos({
             </div>
             <button
   onClick={() => eliminarPlato(index)}
-  className="bg-red-600 text-white rounded-xl px-4 py-2"
+  className="bg-red-600 text-white rounded-lg w-10 h-10 flex items-center justify-center"
 >
-  X
+ 🗑
 </button>
 
           </div>
@@ -230,7 +232,7 @@ export default function EventoPlatos({
 
         <button
           onClick={guardarPlatos}
-          className="bg-black text-white px-6 py-4 rounded-xl"
+          className="bg-gray-900 text-white px-6 py-4 rounded-xl"
         >
           Guardar Platos
         </button>

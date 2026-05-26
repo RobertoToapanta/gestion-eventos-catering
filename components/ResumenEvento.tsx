@@ -18,46 +18,56 @@ export default function ResumenEvento({
   const [totalPersonal, setTotalPersonal] =
     useState(0)
 
-  useEffect(() => {
+ useEffect(() => {
+
+  const interval = setInterval(() => {
     cargarDatos()
-  }, [])
+  }, 1000)
+
+  return () => clearInterval(interval)
+
+}, [])
 
   async function cargarDatos() {
 
-    const { data: platos } =
+    const { data: platosData } =
       await supabase
         .from('platos')
-        .select('total')
+        .select('*')
         .eq('evento_id', eventoId)
 
-    const { data: bebidas } =
+    const { data: bebidasData } =
       await supabase
         .from('bebidas')
-        .select('total')
+        .select('*')
         .eq('evento_id', eventoId)
 
-    const { data: personal } =
+    const { data: personalData } =
       await supabase
         .from('personal')
-        .select('total')
+        .select('*')
         .eq('evento_id', eventoId)
 
     const sumaPlatos =
-      platos?.reduce(
+      platosData?.reduce(
         (acc, item) =>
-          acc + Number(item.total),
+          acc +
+          Number(item.cantidad) *
+            Number(item.precio),
         0
       ) || 0
 
     const sumaBebidas =
-      bebidas?.reduce(
+      bebidasData?.reduce(
         (acc, item) =>
-          acc + Number(item.total),
+          acc +
+          Number(item.cantidad) *
+            Number(item.precio),
         0
       ) || 0
 
     const sumaPersonal =
-      personal?.reduce(
+      personalData?.reduce(
         (acc, item) =>
           acc + Number(item.total),
         0
@@ -90,7 +100,7 @@ export default function ResumenEvento({
           </h3>
 
           <p className="text-4xl font-bold">
-            {totalPlatos} €
+            {totalPlatos.toFixed(2)} €
           </p>
 
         </div>
@@ -102,7 +112,7 @@ export default function ResumenEvento({
           </h3>
 
           <p className="text-4xl font-bold">
-            {totalBebidas} €
+            {totalBebidas.toFixed(2)} €
           </p>
 
         </div>
@@ -114,7 +124,7 @@ export default function ResumenEvento({
           </h3>
 
           <p className="text-4xl font-bold">
-            {totalPersonal} €
+            {totalPersonal.toFixed(2)} €
           </p>
 
         </div>
@@ -123,9 +133,11 @@ export default function ResumenEvento({
 
       <div className="mt-10 border-t border-white/20 pt-8">
 
-        <h3 className="text-5xl font-bold">
+        <h3 className="text-5xl font-bold text-yellow-400">
 
-          TOTAL EVENTO: {totalEvento} €
+          TOTAL EVENTO:
+          {' '}
+          {totalEvento.toFixed(2)} €
 
         </h3>
 
